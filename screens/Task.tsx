@@ -47,6 +47,17 @@ export default function Task({ route }) {
     }
   };
 
+  const confirmDelete = () => {
+    Alert.alert(
+      "Excluir tarefa",
+      "Tem certeza? Essa ação não pode ser desfeita.",
+      [
+        { text: "Cancelar", style: "cancel" },
+        { text: "Excluir", style: "destructive", onPress: handleDelete },
+      ]
+    );
+  };
+
   const handleInputChange = (field, value) => {
     const updatedTask = { ...editedTask, [field]: value };
     setEditedTask(updatedTask);
@@ -140,7 +151,7 @@ export default function Task({ route }) {
       {editedTask.status === "Concluída" ? (
         <TouchableOpacity
           style={[styles.button, styles.deleteButtonFullWidth]}
-          onPress={handleDelete}
+          onPress={confirmDelete}
         >
           <Text style={styles.buttonText}>Excluir Tarefa</Text>
           <Icon name="trash" size={20} color="#fff" />
@@ -165,7 +176,7 @@ export default function Task({ route }) {
 
           <TouchableOpacity
             style={[styles.button, styles.deleteButton]}
-            onPress={handleDelete}
+            onPress={confirmDelete}
           >
             <Text style={styles.buttonText}>Excluir</Text>
             <Icon name="trash" size={20} color="#fff" />
