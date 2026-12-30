@@ -12,6 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 import Icon from "react-native-vector-icons/FontAwesome";
 import styles from "../style/Task";
 import moment from "moment";
+import { isValidDeadline } from "../utils/date";
 
 export default function Task({ route }) {
   const { task } = route.params;
@@ -21,6 +22,11 @@ export default function Task({ route }) {
   const handleSave = async () => {
     if (!editedTask.title.trim()) {
       showAlert("Atenção", "Por favor, preencha o campo Título.");
+      return;
+    }
+
+    if (!isValidDeadline(editedTask.deadline)) {
+      showAlert("Atenção", "Prazo inválido. Informe uma data real no formato DDMMAAAA.");
       return;
     }
 
