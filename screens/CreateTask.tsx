@@ -5,6 +5,7 @@ import { addTask } from "../model/tasks";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import moment from "moment";
 import styles from "../style/CreateTask";
+import { isValidDeadline } from "../utils/date";
 
 export default function CreateTask() {
   const navigation = useNavigation();
@@ -34,6 +35,11 @@ export default function CreateTask() {
   const handleSaveTask = async () => {
     if (!title.trim()) {
       showAlert("Atenção", "Por favor, preencha o campo Título.");
+      return;
+    }
+
+    if (!isValidDeadline(deadline)) {
+      showAlert("Atenção", "Prazo inválido. Informe uma data real no formato DDMMAAAA.");
       return;
     }
 
